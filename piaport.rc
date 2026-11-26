@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# REQUIRE: LOGIN
+
+. /etc/rc.subr
+
+name="pia-portforwarding"
+rcvar="${name}_enable"
+command="/root/pia-port-forwarding/port_forwarding.sh"
+command_interpreter="/bin/sh"
+pf_user=root
+start_cmd="/usr/sbin/daemon -f -u ${pf_user} ${command}"
+
+load_rc_config "${name}"
+run_rc_command "$1"
